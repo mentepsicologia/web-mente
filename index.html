@@ -390,17 +390,37 @@
               <input type="hidden" name="from_name" value="Web Mente Psicología">
               <input type="checkbox" name="botcheck" class="form__honey" tabindex="-1" autocomplete="off" aria-hidden="true">
             <h2 class="form__title form__full">Cuéntanos qué te <em>trae</em></h2>
-            <p class="form__intro form__full">Déjanos tus datos y te contactaremos para agendar tu primera llamada gratuita, sin compromiso.</p>
+            <p class="form__intro form__full">Rellena el formulario y te contactaremos para agendar tu primera llamada gratuita. Los campos marcados con * son obligatorios.</p>
             <label>Nombre *
-              <input type="text" name="Nombre" autocomplete="name" required>
-            </label>
-            <label>Teléfono *
-              <input type="tel" name="Teléfono" autocomplete="tel" required>
-            </label>
-            <label class="form__full">Email *
-              <input type="email" name="email" autocomplete="email" required>
-            </label>
-            <label class="form__full">Cuéntanos brevemente qué te trae
+                <input type="text" name="Nombre" autocomplete="name" required>
+              </label>
+              <label>Email *
+                <input type="email" name="email" autocomplete="email" required>
+              </label>
+              <label>Teléfono *
+                <input type="tel" name="Teléfono" autocomplete="tel" required>
+              </label>
+              <label>Servicio de interés
+                <select name="Servicio de interés">
+                  <option>Terapia Online para Adultos</option>
+                  <option>Terapia Online de Pareja</option>
+                  <option>Grupos de Supervisión para Psicólogos</option>
+                  <option>Aún no lo sé</option>
+                </select>
+              </label>
+              <label>¿Cuál es tu disponibilidad?
+                <input type="text" name="Disponibilidad" placeholder="Ej.: mañanas, a partir de las 17 h…">
+              </label>
+              <label>¿Cómo nos has conocido?
+                <select name="Cómo nos ha conocido">
+                  <option value="">Selecciona una opción</option>
+                  <option>Recomendación</option>
+                  <option>Instagram</option>
+                  <option>Google</option>
+                  <option>Otro</option>
+                </select>
+              </label>
+              <label class="form__full">Cuéntanos brevemente qué te trae
                 <textarea name="Mensaje"></textarea>
               </label>
               <label class="check form__full">
