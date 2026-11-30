@@ -874,9 +874,16 @@ h1, h2, .statement, .footer__tagline { text-wrap: balance; }
   display: flex;
   overflow: hidden;
   padding-block: .35rem;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-          mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  position: relative;
 }
+/* Bordes difuminados con degradados encima (más ligero que una máscara, que
+   obliga al móvil a repintar la franja en cada fotograma) */
+.marquee::before,
+.marquee::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 10%; z-index: 1; pointer-events: none;
+}
+.marquee::before { left: 0; background: linear-gradient(90deg, var(--crema), rgba(247, 242, 235, 0)); }
+.marquee::after { right: 0; background: linear-gradient(270deg, var(--crema), rgba(247, 242, 235, 0)); }
 .marquee__track {
   list-style: none;
   margin: 0;
@@ -884,9 +891,11 @@ h1, h2, .statement, .footer__tagline { text-wrap: balance; }
   display: flex;
   flex: none;
   animation: deslizar 55s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
 }
 .marquee--reverse .marquee__track { animation-direction: reverse; animation-duration: 65s; }
-.marquee:hover .marquee__track { animation-play-state: paused; }
+@media (hover: hover) { .marquee:hover .marquee__track { animation-play-state: paused; } } /* en móvil no se pausa al tocar */
 
 .marquee__track li {
   font-family: var(--font-serif);
@@ -905,10 +914,11 @@ h1, h2, .statement, .footer__tagline { text-wrap: balance; }
   filter: brightness(.85);
 }
 
-@keyframes deslizar { to { transform: translateX(-100%); } }
+@keyframes deslizar { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-100%, 0, 0); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee { flex-wrap: wrap; justify-content: center; -webkit-mask-image: none; mask-image: none; }
+  .marquee { flex-wrap: wrap; justify-content: center; }
+  .marquee::before, .marquee::after { display: none; }
   .marquee__track { animation: none; flex-wrap: wrap; justify-content: center; }
   .marquee__track[aria-hidden] { display: none; }
 }
@@ -1524,7 +1534,8 @@ html.is-locked { overflow: hidden; }
   display: inline-block;
   transition: color .35s, transform .4s;
 }
-.marquee__track a:hover, .marquee__track a:focus-visible { color: #7A7140; transform: scale(1.06); }
+.marquee__track a:focus-visible { color: #7A7140; transform: scale(1.06); }
+@media (hover: hover) { .marquee__track a:hover { color: #7A7140; transform: scale(1.06); } }
 
 /* Servicios: datos prácticos y precio */
 .sdetail__facts {
