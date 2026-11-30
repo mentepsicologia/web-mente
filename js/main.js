@@ -58,6 +58,10 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     const i = Array.from(el.parentElement.children).indexOf(el);
     el.style.transitionDelay = `${Math.min(i, 4) * 0.12}s`;
     el.classList.add('reveal');
+    // Tras aparecer, se quita el retardo para que los efectos al pasar el ratón respondan al momento
+    el.addEventListener('transitionend', (e) => {
+      if (e.propertyName === 'opacity' && el.classList.contains('is-visible')) el.style.transitionDelay = '';
+    });
     io.observe(el);
   });
 }

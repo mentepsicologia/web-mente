@@ -1858,3 +1858,31 @@ button.sdetail__price { font: inherit; color: inherit; background: transparent; 
 .js .online__rows.is-visible li:nth-child(3), .js .online__rows.is-visible li:nth-child(3)::after { transition-delay: .45s; }
 .js .online__rows.is-visible li:nth-child(4), .js .online__rows.is-visible li:nth-child(4)::after { transition-delay: .6s; }
 .js .online__rows.is-visible li:hover { transition-delay: 0s; }
+
+/* ===== Portada · Tarifas: misma franja que "Sobre nosotras", con el precio en segundo plano ===== */
+.price-band .statement { margin-bottom: 1.2rem; }
+.price-band__from {
+  display: inline-flex; align-items: center; gap: .55rem; margin: 0 0 2rem;
+  font-size: .75rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+}
+.price-band__from::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #A39A62; }
+.price-band .btn { display: table; margin-inline: auto; }
+/* Tarifas: franja más compacta y botón con animación suave */
+.price-band { padding-block: clamp(2.8rem, 5.5vw, 4.2rem); }
+.price-band .statement { font-size: clamp(1.25rem, 2.3vw, 1.8rem); margin-top: 1.6rem; margin-bottom: 1rem; }
+.price-band__from { display: flex; justify-content: center; margin-bottom: 1.6rem; }
+.price-band__btn {
+  display: inline-flex !important; align-items: center; gap: .5rem;
+}
+.price-band__btn span { display: inline-block; }
+.price-band__btn:hover { background: var(--verde); color: var(--crema); }
+/* Botones que crecen y se ponen verdes al pasar el ratón */
+.btn--grow { transition: background-color .9s cubic-bezier(.25, .1, .25, 1), color .9s cubic-bezier(.25, .1, .25, 1); }
+/* el efecto de aparición (.reveal) pisaba esta transición con una de .25s: se mantiene la suave */
+.js .reveal.btn--grow,
+.js .reveal .btn--grow {
+  transition: opacity 1.1s cubic-bezier(.2, .6, .2, 1), transform 1.1s cubic-bezier(.2, .6, .2, 1),
+              background-color .9s cubic-bezier(.25, .1, .25, 1), color .9s cubic-bezier(.25, .1, .25, 1);
+}
+.btn--grow:hover { background: var(--verde); color: var(--crema); }
+.btn--light.btn--grow, .btn--light.btn--grow:hover { border-color: transparent; }
