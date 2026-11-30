@@ -1611,6 +1611,10 @@ html.is-locked { overflow: hidden; }
   background: #A39A62; margin-inline: .9em;
 }
 .sdetail__facts strong { font-weight: 400; font-style: italic; }
+.sdetail__facts li { white-space: nowrap; }
+/* Con tres datos (supervisión), un poco más compacto para que quepan en una fila */
+.sdetail__facts:has(li:nth-child(3)) { font-size: .96rem; }
+.sdetail__facts:has(li:nth-child(3)) li + li::before { margin-inline: .65em; }
 .sdetail__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
 .sdetail__price {
   display: inline-flex; align-items: baseline; gap: .9rem;
@@ -2015,4 +2019,12 @@ button.sdetail__price { font: inherit; color: inherit; background: transparent; 
 }
 @media (max-width: 760px) {
   .hero__iso { animation: aparecerLigero 1s cubic-bezier(.2, .6, .2, 1) 0s both; }
+}
+@media (min-width: 861px) and (max-width: 1150px) {
+  .sdetail__facts:has(li:nth-child(3)) { font-size: .86rem; }
+  .sdetail__facts:has(li:nth-child(3)) li + li::before { margin-inline: .5em; }
+}
+@media (min-width: 861px) and (max-width: 960px) {
+  .sdetail__facts:has(li:nth-child(3)) { font-size: .8rem; }
+  .sdetail__facts:has(li:nth-child(3)) li + li::before { margin-inline: .45em; }
 }
