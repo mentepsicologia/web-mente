@@ -1746,3 +1746,27 @@ button.sdetail__price { font: inherit; color: inherit; background: transparent; 
   .megamenu__aside { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: stretch; padding-left: 0; border-left: 0; padding-top: 1.2rem; border-top: 1px solid rgba(78, 91, 92, .15); }
   .megamenu__all { margin: 0 0 0 auto; align-self: center; }
 }
+
+/* Logo de marca (SVG) */
+.logo { display: inline-flex; align-items: center; }
+.logo img { display: block; height: 1.9rem; width: auto; }
+.footer__logo { display: block; line-height: 0; }
+.footer__logo img { display: block; width: clamp(13rem, 30vw, 22rem); height: auto; }
+@media (max-width: 760px) { .logo img { height: 1.7rem; } }
+@media (max-width: 359px) { .logo img { height: 1.5rem; } }
+.scard__logo { display: inline-flex; align-items: center; }
+.scard__logo svg { display: block; height: 1.35rem; width: calc(1.35rem * 861 / 221); }
+
+/* Isotipo dentro de la web */
+.hero__iso {
+  display: block; width: clamp(2.6rem, 5vw, 3.4rem); height: clamp(2.6rem, 5vw, 3.4rem); margin: 0 auto 1.75rem;
+  color: #a8c0c1; animation: aparecer 1.4s cubic-bezier(.2, .6, .2, 1) .25s both;
+}
+.site-footer { position: relative; overflow: hidden; }
+.site-footer > .container { position: relative; }
+.footer__iso { /* marca de agua grande y muy suave */
+  position: absolute; right: -6rem; bottom: -7rem; width: clamp(20rem, 42vw, 34rem); height: clamp(20rem, 42vw, 34rem);
+  color: var(--verde); opacity: .06; pointer-events: none;
+}
+@media (max-width: 760px) { .footer__iso { right: -5rem; bottom: -4rem; width: 18rem; height: 18rem; } }
+@media (prefers-reduced-motion: reduce) { .hero__iso { animation: none; } }
