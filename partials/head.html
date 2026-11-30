@@ -39,8 +39,8 @@
       <nav class="nav" aria-label="Principal">
         <ul>
           <li class="nav__has-menu">
-            <a href="servicios.html"{{CUR_servicios}}>Servicios</a>
-            <div class="megamenu">
+            <a class="nav__toggle" href="servicios.html"{{CUR_servicios}} aria-controls="megamenu" aria-expanded="false">Servicios y tarifas</a>
+            <div class="megamenu" id="megamenu">
               <div class="container megamenu__inner">
                 <div class="megamenu__col">
                   <p class="megamenu__label">Emociones</p>
@@ -72,7 +72,7 @@
                 <div class="megamenu__aside">
                   <a class="megamenu__service" href="servicios.html#adultos"><span>Terapia <em>individual</em></span><small>Sesiones de 50 min · desde 60 €</small></a>
                   <a class="megamenu__service" href="servicios.html#pareja"><span>Terapia de <em>pareja</em></span><small>Sesiones de 60 min · desde 70 €</small></a>
-                  <a class="megamenu__all" href="servicios.html">Ver todos los servicios <span aria-hidden="true">→</span></a>
+                  <a class="megamenu__all" href="servicios.html">Ver servicios y tarifas <span aria-hidden="true">→</span></a>
                 </div>
               </div>
             </div>

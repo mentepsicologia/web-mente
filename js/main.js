@@ -196,6 +196,7 @@ document.querySelectorAll('.sdetail__price[aria-controls]').forEach((btn) => {
       lastY = y;
       return;
     }
+    if (header.querySelector('.nav__has-menu.is-open')) { lastY = y; return; }
     const delta = y - lastY;
     if (Math.abs(delta) < 10) return; // ignora movimientos mínimos
     const pastHeader = y > header.offsetHeight;
@@ -204,6 +205,30 @@ document.querySelectorAll('.sdetail__price[aria-controls]').forEach((btn) => {
     lastY = y;
   };
   window.addEventListener('scroll', update, { passive: true });
+
+  // Móvil: "Servicios y tarifas" abre el desplegable en lugar de navegar
+  const menuItem = header.querySelector('.nav__has-menu');
+  const toggle = menuItem && menuItem.querySelector('.nav__toggle');
+  if (toggle) {
+    const setOpen = (open) => {
+      menuItem.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) { header.classList.remove('is-hidden'); setHeight(); }
+    };
+    toggle.addEventListener('click', (e) => {
+      if (!mobile.matches) return;
+      e.preventDefault();
+      setOpen(!menuItem.classList.contains('is-open'));
+    });
+    document.addEventListener('click', (e) => {
+      if (menuItem.classList.contains('is-open') && !menuItem.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menuItem.classList.contains('is-open')) { setOpen(false); toggle.focus(); }
+    });
+    mobile.addEventListener('change', () => setOpen(false));
+    menuItem.querySelectorAll('.megamenu a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  }
   // Si se navega con teclado, la barra vuelve a mostrarse
   header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
 })();
