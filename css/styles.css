@@ -1145,6 +1145,19 @@ h1, h2, .statement, .footer__tagline { text-wrap: balance; }
   padding-top: .2rem;
 }
 .sdetail__info dd { margin: 0; font-size: .95rem; }
+.sdetail__info dd p { margin: 0; }
+.sdetail__info dd p + p { margin-top: .6rem; }
+.sdetail__label {
+  margin: 1.6rem 0 .7rem; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase;
+}
+.sdetail__body > .sdetail__list { margin-bottom: 1.8rem; font-size: .95rem; }
+.sdetail__list { list-style: none; margin: 0; padding: 0; }
+.sdetail__list li { position: relative; padding-left: 1.1rem; }
+.sdetail__list li + li { margin-top: .45rem; }
+.sdetail__list li::before {
+  content: ""; position: absolute; left: 0; top: .6em;
+  width: 5px; height: 5px; border-radius: 50%; background: #A39A62;
+}
 
 section[id] { scroll-margin-top: 80px; }
 
