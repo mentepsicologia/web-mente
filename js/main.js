@@ -232,3 +232,13 @@ document.querySelectorAll('.sdetail__price[aria-controls]').forEach((btn) => {
   // Si se navega con teclado, la barra vuelve a mostrarse
   header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
 })();
+
+// Portada: cuando las ramas terminan de dibujarse, se quita la máscara (muy costosa)
+(() => {
+  const hero = document.querySelector('.hero');
+  const fill = hero && hero.querySelector('.hero__fill');
+  if (!fill) return;
+  const done = () => hero.classList.add('is-drawn');
+  fill.addEventListener('animationend', done, { once: true });
+  setTimeout(done, 5000); // por si la animación no llega a ejecutarse
+})();

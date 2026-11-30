@@ -619,11 +619,21 @@ p { margin: 0 0 1em; }
 @keyframes dibujar { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .hero__fill { opacity: 1; } }
 
-/* ...y después "respiran" muy despacio */
-.hero__branches {
+/* ...y después "respiran" muy despacio. Se mueve el SVG entero (lo hace la tarjeta
+   gráfica, sin recalcular el dibujo) y, una vez dibujadas, se quita la máscara */
+.hero__pattern {
   transform-origin: 50% 50%;
-  animation: respirar 18s ease-in-out 3s infinite alternate;
+  will-change: transform;
+  animation: respirar 18s ease-in-out 4s infinite alternate;
 }
+.hero.is-drawn .hero__branches use { mask: none; }
+
+/* Móvil: sin máscara (es muy costosa); las ramas aparecen con un fundido */
+@media (max-width: 760px) {
+  .hero__branches use { mask: none; }
+  .hero__pattern { animation: ramasEntran 2.2s ease .1s both, respirar 18s ease-in-out 2.4s infinite alternate; }
+}
+@keyframes ramasEntran { from { opacity: 0; } to { opacity: .7; } }
 
 @keyframes respirar {
   0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
@@ -657,7 +667,7 @@ p { margin: 0 0 1em; }
 
 /* Sin animaciones si la persona lo tiene desactivado en su sistema */
 @media (prefers-reduced-motion: reduce) {
-  .hero__draw path, .hero__fill, .hero__branches, .hero h1, .hero .btn,
+  .hero__draw path, .hero__fill, .hero__branches, .hero__pattern, .hero h1, .hero .btn,
   .page-hero .container > * { animation: none !important; }
   .js .reveal { opacity: 1; transform: none; }
 }
@@ -674,6 +684,19 @@ p { margin: 0 0 1em; }
   animation: aparecer 1.4s cubic-bezier(.2, .6, .2, 1) .8s both;
 }
 .hero .btn { animation-delay: 1.3s; }
+
+/* Móvil: el texto aparece antes y sin desenfoque (más ligero) */
+@media (max-width: 760px) {
+  .hero h1, .hero .btn, .hero__sub, .hero__iso, .page-hero .container > * { animation-name: aparecerLigero; animation-duration: 1s; }
+  .hero__iso { animation-delay: 0s; }
+  .hero h1 { animation-delay: .1s; }
+  .hero__sub { animation-delay: .25s; }
+  .hero .btn { animation-delay: .4s; }
+}
+@keyframes aparecerLigero {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
 
 .section--tight-top { padding-top: 0; }
 .section--terracota-soft { background: #E9DDD7; }
@@ -1978,4 +2001,7 @@ button.sdetail__price { font: inherit; color: inherit; background: transparent; 
 @media (max-width: 760px) { .nav .megamenu a:hover { transform: none; } }
 @media (max-width: 760px) and (prefers-reduced-motion: reduce) {
   .megamenu, .megamenu__col, .megamenu__aside { transition: none !important; }
+}
+@media (max-width: 760px) {
+  .hero__iso { animation: aparecerLigero 1s cubic-bezier(.2, .6, .2, 1) 0s both; }
 }
