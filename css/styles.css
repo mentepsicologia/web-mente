@@ -1916,6 +1916,7 @@ button.sdetail__price { font: inherit; color: inherit; background: transparent; 
 /* ===== Menú móvil: desplegable de "Servicios y tarifas" ===== */
 @media (max-width: 760px) {
   .nav__has-menu.is-open .nav__toggle { color: #7A7140; }
+  .nav__toggle { transition: color .4s ease; }
   .nav .nav__toggle:hover { transform: none; }
 
   .megamenu {
@@ -1924,13 +1925,29 @@ button.sdetail__price { font: inherit; color: inherit; background: transparent; 
     overflow-y: auto; overscroll-behavior: contain;
     background: var(--crema); border-top: 1px solid rgba(59, 86, 86, .12);
     box-shadow: 0 24px 40px -24px rgba(40, 50, 50, .3);
-    opacity: 0; visibility: hidden; transform: translateY(-6px);
-    transition: opacity .35s ease, transform .35s ease, visibility 0s linear .35s;
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path .5s cubic-bezier(.4, 0, .2, 1), visibility 0s linear .5s;
   }
   .nav__has-menu.is-open .megamenu {
-    opacity: 1; visibility: visible; transform: none;
-    transition: opacity .35s ease, transform .35s ease, visibility 0s;
+    visibility: visible;
+    clip-path: inset(0 0 -40px 0); /* deja ver la sombra inferior */
+    transition: clip-path .75s cubic-bezier(.22, .7, .2, 1), visibility 0s;
   }
+  /* El contenido aparece suavemente mientras se despliega */
+  .megamenu__col, .megamenu__aside {
+    opacity: 0; transform: translateY(-8px);
+    transition: opacity .25s ease, transform .25s ease;
+  }
+  .nav__has-menu.is-open .megamenu__col,
+  .nav__has-menu.is-open .megamenu__aside {
+    opacity: 1; transform: none;
+    transition: opacity .6s ease, transform .6s cubic-bezier(.22, .7, .2, 1);
+  }
+  .nav__has-menu.is-open .megamenu__col:nth-child(1) { transition-delay: .15s; }
+  .nav__has-menu.is-open .megamenu__col:nth-child(2) { transition-delay: .25s; }
+  .nav__has-menu.is-open .megamenu__col:nth-child(3) { transition-delay: .35s; }
+  .nav__has-menu.is-open .megamenu__aside { transition-delay: .45s; }
   .site-header .megamenu__inner {
     display: block; min-height: 0; padding: 1.4rem 16px 1.6rem;
   }
@@ -1959,3 +1976,6 @@ button.sdetail__price { font: inherit; color: inherit; background: transparent; 
   }
 }
 @media (max-width: 760px) { .nav .megamenu a:hover { transform: none; } }
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .megamenu, .megamenu__col, .megamenu__aside { transition: none !important; }
+}
