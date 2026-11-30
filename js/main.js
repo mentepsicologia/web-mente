@@ -238,7 +238,12 @@ document.querySelectorAll('.sdetail__price[aria-controls]').forEach((btn) => {
   const hero = document.querySelector('.hero');
   const fill = hero && hero.querySelector('.hero__fill');
   if (!fill) return;
-  const done = () => hero.classList.add('is-drawn');
+  const done = () => {
+    if (hero.classList.contains('is-drawn')) return;
+    hero.classList.add('is-drawn');
+    const use = hero.querySelector('.hero__branches use');
+    if (use) use.removeAttribute('mask');
+  };
   fill.addEventListener('animationend', done, { once: true });
   setTimeout(done, 5000); // por si la animación no llega a ejecutarse
 })();

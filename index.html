@@ -25,7 +25,7 @@
   <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/fraunces-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=1fdc82f1">
+  <link rel="stylesheet" href="css/styles.css?v=dd7a7943">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -124,6 +124,19 @@
         <mask id="ramas-crecer" maskUnits="userSpaceOnUse" x="-200" y="-200" width="2320" height="1480"><filter id="ramas-suave" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="28"/></filter><g class="hero__draw" fill="none" stroke="#fff" stroke-width="270" stroke-linecap="round" stroke-linejoin="round" filter="url(#ramas-suave)"><path pathLength="1" d="M1000 650 C800 600 600 470 400 330 S100 130 -80 70"/><path pathLength="1" d="M1000 650 C960 450 900 250 920 -80"/><path pathLength="1" d="M1000 650 C1250 520 1480 260 1590 -80"/><path pathLength="1" d="M1000 650 C800 620 550 470 300 470 S50 530 -80 560"/><path pathLength="1" d="M1000 650 C800 700 500 820 230 1140"/><path pathLength="1" d="M1000 650 C860 500 740 230 610 -80"/><path pathLength="1" d="M1000 650 C1150 700 1200 760 1150 820 S980 960 950 1140"/><path pathLength="1" d="M1000 650 C1150 720 1300 740 1500 720 S1800 790 2000 875"/><path pathLength="1" d="M1000 650 C1250 640 1450 650 1500 520 S1530 330 1600 290 S1800 300 2000 220"/><path pathLength="1" d="M1000 650 C1300 640 1520 600 1600 680 S1800 800 2000 875"/></g><rect class="hero__fill" x="-200" y="-200" width="2320" height="1480" fill="#fff"/></mask>
         <g class="hero__branches"><use href="#pattern" mask="url(#ramas-crecer)"/></g>
       </svg>
+      <script>
+        /* Móviles y Safari: sin la máscara animada (muy costosa); las ramas aparecen con un fundido */
+        (function () {
+          var ua = navigator.userAgent;
+          var safari = /Safari/.test(ua) && !/Chrome|Chromium|CriOS|Android/.test(ua);
+          if (safari || matchMedia('(max-width: 760px), (hover: none)').matches) {
+            var h = document.currentScript.parentNode, m = h.querySelector('mask');
+            h.querySelector('.hero__branches use').removeAttribute('mask');
+            if (m) m.parentNode.removeChild(m);
+            h.classList.add('hero--simple');
+          }
+        })();
+      </script>
       <div class="container">
         <svg class="hero__iso" aria-hidden="true" focusable="false"><use href="#isotipo"/></svg>
         <h1>Un espacio donde tu <em>historia</em>, tu <em>mente</em> y tu <em>cuerpo</em> encuentran su lugar</h1>
@@ -429,6 +442,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=1fdc82f1"></script>
+  <script src="js/main.js?v=dd7a7943"></script>
 </body>
 </html>

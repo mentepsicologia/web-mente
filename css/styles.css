@@ -628,11 +628,9 @@ p { margin: 0 0 1em; }
 }
 .hero.is-drawn .hero__branches use { mask: none; }
 
-/* Móvil: sin máscara (es muy costosa); las ramas aparecen con un fundido */
-@media (max-width: 760px) {
-  .hero__branches use { mask: none; }
-  .hero__pattern { animation: ramasEntran 2.2s ease .1s both, respirar 18s ease-in-out 2.4s infinite alternate; }
-}
+/* Móviles y Safari (lo decide un script en la portada): sin máscara y sin movimiento
+   continuo; las ramas aparecen con un fundido */
+.hero--simple .hero__pattern { will-change: auto; animation: ramasEntran 2s ease .1s both; }
 @keyframes ramasEntran { from { opacity: 0; } to { opacity: .7; } }
 
 @keyframes respirar {
