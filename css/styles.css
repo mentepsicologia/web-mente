@@ -371,6 +371,26 @@ p { margin: 0 0 1em; }
 }
 
 .team h3 { font-size: 1.5rem; }
+
+/* Portada: equipo a dos columnas */
+.team-home {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+}
+.team-home__intro .section-title { margin-bottom: 1.25rem; }
+.team-home__intro p { max-width: 34ch; margin-bottom: 2rem; }
+.team-home .team { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2.5rem); }
+.team-home .team h3 { font-size: 1.3rem; }
+@media (max-width: 900px) {
+  .team-home { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .team-home .team { gap: 1rem; }
+  .team-home .team h3 { font-size: 1.1rem; }
+  .team-home .team__role, .team-home .team__spec { font-size: .8rem; }
+}
 .team__role { font-size: .85rem; opacity: .8; margin-bottom: 1rem; }
 .team__spec { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: 1.02rem; margin: -.5rem 0 1rem; }
 
@@ -1388,6 +1408,12 @@ section[id] { scroll-margin-top: 80px; }
   font-size: 1.8rem;
 }
 .profile__photo span { opacity: .55; }
+.team__photo, .profile__photo { overflow: hidden; }
+.team__photo img, .profile__photo img {
+  display: block;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
 .profile h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: .35rem; }
 
 .profile__label {
