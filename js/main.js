@@ -247,3 +247,112 @@ document.querySelectorAll('.sdetail__price[aria-controls]').forEach((btn) => {
   fill.addEventListener('animationend', done, { once: true });
   setTimeout(done, 5000); // por si la animación no llega a ejecutarse
 })();
+
+// Portada: las opiniones se van pasando solas, varias a la vez (flechas, puntos y deslizamiento)
+(() => {
+  const box = document.querySelector('.quotes');
+  const items = box ? Array.from(box.querySelectorAll(':scope > figure')) : [];
+  const n = items.length;
+  if (n < 2) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DELAY = 6000;
+  let index = 0, timer = null, paused = false, inView = false, busy = false;
+
+  box.classList.add('is-slider');
+  box.setAttribute('role', 'region');
+  box.setAttribute('aria-roledescription', 'carrusel');
+  box.setAttribute('aria-label', 'Opiniones');
+  const track = document.createElement('div');
+  track.className = 'quotes__track';
+  items.forEach((fig) => {
+    const card = document.createElement('div');
+    card.className = 'quotes__card';
+    while (fig.firstChild) card.appendChild(fig.firstChild);
+    fig.appendChild(card);
+    track.appendChild(fig);
+  });
+  // Copias al final para que el desplazamiento sea continuo
+  items.forEach((fig) => {
+    const c = fig.cloneNode(true);
+    c.setAttribute('aria-hidden', 'true');
+    track.appendChild(c);
+  });
+  box.appendChild(track);
+
+  const nav = document.createElement('div');
+  nav.className = 'quotes__nav';
+  nav.innerHTML = '<button type="button" class="quotes__arrow" aria-label="Opiniones anteriores"><span aria-hidden="true">←</span></button>'
+    + '<div class="quotes__dots"></div>'
+    + '<button type="button" class="quotes__arrow" aria-label="Opiniones siguientes"><span aria-hidden="true">→</span></button>';
+  const dotsBox = nav.querySelector('.quotes__dots');
+  const dots = items.map((_, i) => {
+    const d = document.createElement('button');
+    d.type = 'button';
+    d.className = 'quotes__dot';
+    d.setAttribute('aria-label', `Ir a la opinión ${i + 1}`);
+    d.addEventListener('click', () => { go(i); play(); });
+    dotsBox.appendChild(d);
+    return d;
+  });
+  box.after(nav);
+
+  const per = () => parseFloat(getComputedStyle(box).getPropertyValue('--per')) || 1;
+  const place = (animate) => {
+    track.style.transition = animate ? '' : 'none';
+    track.style.transform = `translateX(${-index * 100 / per()}%)`;
+    if (!animate) void track.offsetWidth;
+    dots.forEach((d, i) => d.setAttribute('aria-current', i === index % n ? 'true' : 'false'));
+    fitHeight();
+  };
+  // La altura se ajusta a las opiniones que se ven en cada momento
+  const fitHeight = () => {
+    const figs = track.children;
+    const end = Math.min(index + Math.ceil(per()), figs.length);
+    let h = 0;
+    for (let i = index; i < end; i++) h = Math.max(h, figs[i].offsetHeight);
+    if (h) box.style.height = h + 'px';
+  };
+  const go = (i) => {
+    if (busy) return;
+    if (i < 0) { index = n; place(false); i = n - 1; } // de la primera hacia atrás: salta a las copias
+    index = i;
+    place(true);
+    if (index >= n) {
+      busy = true;
+      const reset = () => { index -= n; place(false); busy = false; };
+      if (reduce) reset(); else track.addEventListener('transitionend', reset, { once: true });
+    }
+  };
+  const stop = () => { clearInterval(timer); timer = null; };
+  const play = () => {
+    stop();
+    if (reduce || paused || !inView || document.hidden) return;
+    timer = setInterval(() => go(index + 1), DELAY);
+  };
+
+  const [prev, next] = nav.querySelectorAll('.quotes__arrow');
+  prev.addEventListener('click', () => { go(index - 1); play(); });
+  next.addEventListener('click', () => { go(index + 1); play(); });
+
+  box.addEventListener('mouseenter', () => { paused = true; stop(); });
+  box.addEventListener('mouseleave', () => { paused = false; play(); });
+  box.addEventListener('focusin', () => { paused = true; stop(); });
+  box.addEventListener('focusout', () => { paused = false; play(); });
+  document.addEventListener('visibilitychange', play);
+  window.addEventListener('resize', () => place(false));
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; play(); }, { threshold: 0.3 }).observe(box);
+  } else { inView = true; }
+
+  let x0 = null, y0 = null;
+  box.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  box.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { go(index + (dx < 0 ? 1 : -1)); play(); }
+    x0 = null;
+  }, { passive: true });
+
+  place(false);
+  play();
+})();
