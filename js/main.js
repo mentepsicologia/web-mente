@@ -356,3 +356,78 @@ document.querySelectorAll('.sdetail__price[aria-controls]').forEach((btn) => {
   place(false);
   play();
 })();
+
+// Aviso de cookies: guarda la elección y actualiza el consentimiento de Google (Tag Manager)
+(() => {
+  const KEY = 'mente-cookies';
+  const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
+  const apply = (c) => {
+    if (typeof window.gtag === 'function') {
+      window.gtag('consent', 'update', {
+        analytics_storage: c.a ? 'granted' : 'denied',
+        ad_storage: c.m ? 'granted' : 'denied',
+        ad_user_data: c.m ? 'granted' : 'denied',
+        ad_personalization: c.m ? 'granted' : 'denied',
+      });
+    }
+    (window.dataLayer = window.dataLayer || []).push({ event: 'cookie_consent_update', cookies_analitica: c.a, cookies_publicidad: c.m });
+  };
+  const save = (a, m) => {
+    const c = { a, m, v: 1, t: Date.now() };
+    try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
+    apply(c);
+  };
+
+  let box = null;
+  const close = () => {
+    if (!box) return;
+    const el = box; box = null;
+    el.classList.remove('is-open');
+    setTimeout(() => el.remove(), 500);
+  };
+  const open = (withPrefs) => {
+    if (box) return;
+    const prev = read() || { a: false, m: false };
+    box = document.createElement('div');
+    box.className = 'cookies';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-labelledby', 'cookies-title');
+    box.innerHTML = `
+      <p class="cookies__title serif" id="cookies-title">Tu privacidad <em>importa</em></p>
+      <p>Usamos cookies propias y de terceros para analizar cómo se usa la web y mejorarla. Solo las activamos si nos das permiso. <a href="cookies.html">Más información</a></p>
+      <ul class="cookies__prefs" hidden>
+        <li><input type="checkbox" id="ck-nec" checked disabled><label for="ck-nec"><strong>Necesarias</strong>Imprescindibles para que la web funcione. Siempre activas.</label></li>
+        <li><input type="checkbox" id="ck-ana"${prev.a ? ' checked' : ''}><label for="ck-ana"><strong>Analítica</strong>Nos ayudan a saber qué páginas se visitan para mejorar la web.</label></li>
+        <li><input type="checkbox" id="ck-pub"${prev.m ? ' checked' : ''}><label for="ck-pub"><strong>Publicidad</strong>Permiten medir y personalizar nuestros anuncios.</label></li>
+      </ul>
+      <div class="cookies__actions">
+        <button type="button" class="btn btn--outline" data-ck="reject">Rechazar</button>
+        <button type="button" class="btn btn--dark" data-ck="accept">Aceptar</button>
+        <button type="button" class="btn btn--dark" data-ck="save" hidden>Guardar selección</button>
+        <button type="button" class="cookies__config" data-ck="config">Configurar</button>
+      </div>`;
+    document.body.appendChild(box);
+    const prefs = box.querySelector('.cookies__prefs');
+    const showPrefs = () => {
+      prefs.hidden = false;
+      box.querySelector('[data-ck="config"]').hidden = true;
+      box.querySelector('[data-ck="accept"]').textContent = 'Aceptar todas';
+      box.querySelector('[data-ck="save"]').hidden = false;
+    };
+    if (withPrefs) showPrefs();
+    box.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-ck]');
+      if (!b) return;
+      const act = b.dataset.ck;
+      if (act === 'config') { showPrefs(); return; }
+      if (act === 'accept') save(true, true);
+      if (act === 'reject') save(false, false);
+      if (act === 'save') save(box.querySelector('#ck-ana').checked, box.querySelector('#ck-pub').checked);
+      close();
+    });
+    requestAnimationFrame(() => requestAnimationFrame(() => box && box.classList.add('is-open')));
+  };
+
+  document.querySelectorAll('[data-cookie-settings]').forEach((b) => b.addEventListener('click', () => open(true)));
+  if (!read()) open(false);
+})();
