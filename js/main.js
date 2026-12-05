@@ -429,5 +429,16 @@ document.querySelectorAll('.sdetail__price[aria-controls]').forEach((btn) => {
   };
 
   document.querySelectorAll('[data-cookie-settings]').forEach((b) => b.addEventListener('click', () => open(true)));
-  if (!read()) open(false);
+  if (!read()) {
+    // En la portada espera a que termine la animación de entrada; en el resto, un momento
+    const hero = document.querySelector('.hero');
+    if (!hero) { setTimeout(() => open(false), 800); return; }
+    let shown = false;
+    const show = () => { if (!shown) { shown = true; open(false); } };
+    if (hero.classList.contains('hero--simple')) { setTimeout(show, 2600); return; }
+    new MutationObserver((_, mo) => {
+      if (hero.classList.contains('is-drawn')) { mo.disconnect(); setTimeout(show, 700); }
+    }).observe(hero, { attributes: true, attributeFilter: ['class'] });
+    setTimeout(show, 6000);
+  }
 })();
