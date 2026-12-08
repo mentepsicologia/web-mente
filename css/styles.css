@@ -2128,3 +2128,6 @@ button.sdetail__price { font: inherit; color: inherit; background: transparent; 
   .team-sec .team article { grid-template-columns: minmax(0, 120px) minmax(0, 1fr); gap: 1.1rem; }
   .team-sec .team h3 { font-size: 1.25rem; }
 }
+
+/* Icono de WhatsApp junto a "Teléfonos" */
+.wa-icon { display: inline-block; width: 1.05em; height: 1.05em; margin-left: .35em; vertical-align: -.2em; fill: currentColor; }
