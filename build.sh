@@ -110,4 +110,23 @@ done
 # La 404 puede mostrarse en cualquier ruta: rutas absolutas para que cargue el estilo
 sed -i '' 's#<head>#<head>\n  <base href="/">#' 404.html
 
+# Sitemap: <lastmod> de cada página = última fecha en que cambió su contenido (partials/body)
+python3 - <<'PY'
+import re, subprocess, datetime
+pages = dict(re.findall(r'^build (\S+)\s+(\S+)', open('build.sh', encoding='utf-8').read(), re.M))
+today = datetime.date.today().isoformat()
+def fecha(part):
+    f = 'partials/body/' + part
+    if subprocess.run(['git', 'status', '--porcelain', '--', f], capture_output=True, text=True).stdout.strip():
+        return today
+    return subprocess.run(['git', 'log', '-1', '--format=%cs', '--', f], capture_output=True, text=True).stdout.strip() or today
+sm = open('sitemap.xml', encoding='utf-8').read()
+def rep(m):
+    loc = m.group(1)
+    page = loc.rsplit('/', 1)[1] or 'index.html'
+    return '<loc>%s</loc><lastmod>%s</lastmod>' % (loc, fecha(pages[page])) if page in pages else m.group(0)
+sm = re.sub(r'<loc>([^<]+)</loc>(?:<lastmod>[^<]*</lastmod>)?', rep, sm)
+open('sitemap.xml', 'w', encoding='utf-8').write(sm)
+PY
+
 echo "Páginas generadas."
