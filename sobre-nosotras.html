@@ -25,7 +25,7 @@
   <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/fraunces-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=5dd9fce7">
+  <link rel="stylesheet" href="css/styles.css?v=1d87de69">
   <script>document.documentElement.classList.add("js");</script>
   <!-- Google Tag Manager con modo de consentimiento: nada se activa hasta que la persona acepta -->
   <script>
@@ -38,13 +38,9 @@
     });
     gtag('set', 'ads_data_redaction', true);
     try {
-      var mc = JSON.parse(localStorage.getItem('mente-cookies'));
-      if (mc) gtag('consent', 'update', {
-        analytics_storage: mc.a ? 'granted' : 'denied',
-        ad_storage: mc.m ? 'granted' : 'denied',
-        ad_user_data: mc.m ? 'granted' : 'denied',
-        ad_personalization: mc.m ? 'granted' : 'denied'
-      });
+      var mc = document.cookie.match(/(?:^|; )mente_cookies=([^;]*)/);
+      mc = mc ? JSON.parse(decodeURIComponent(mc[1])) : JSON.parse(localStorage.getItem('mente-cookies'));
+      if (mc && mc.a) gtag('consent', 'update', { analytics_storage: 'granted' });
     } catch (e) {}
     (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T9XQLS7W');
   </script>
@@ -569,7 +565,7 @@
         <span class="eyebrow">Nuestros valores</span>
         <div class="values values--numbered">
           <div>
-            <img class="values__img" src="assets/img/valores-neuronas.jpg" alt="Red de conexiones neuronales en tonos azul salvia" width="450" height="680" loading="lazy" decoding="async">
+            <img class="values__img" src="assets/img/valores-neuronas.jpg" srcset="assets/img/valores-neuronas.jpg 450w, assets/img/valores-neuronas-900.jpg 900w" sizes="200px" alt="Red de conexiones neuronales en tonos azul salvia" width="450" height="680" loading="lazy" decoding="async">
             <span class="values__num">01</span>
             <h3>Rigor y <em>profesionalidad</em></h3>
             <p>Trabajamos desde un enfoque basado en la evidencia científica y nos alejamos de soluciones mágicas, tratamientos exprés o promesas de resultados inmediatos. Apostamos por la formación continua y la especialización como parte de nuestro compromiso con una práctica terapéutica responsable.</p>
@@ -581,7 +577,7 @@
             <p>Priorizamos la calidad de la relación terapéutica y el respeto por la historia de vida de cada persona, asegurando que se sienta comprendida y acompañada sin sentirse juzgada.</p>
           </div>
           <div>
-            <img class="values__img" src="assets/img/valores-raices.jpg" alt="Raíces finas entrelazadas en tonos azul salvia" width="450" height="680" loading="lazy" decoding="async">
+            <img class="values__img" src="assets/img/valores-raices.jpg" srcset="assets/img/valores-raices.jpg 450w, assets/img/valores-raices-900.jpg 900w" sizes="200px" alt="Raíces finas entrelazadas en tonos azul salvia" width="450" height="680" loading="lazy" decoding="async">
             <span class="values__num">03</span>
             <h3>Comprensión y mirada <em>integradora</em></h3>
             <p>Entendemos a la persona desde su contexto biopsicosocial, teniendo en cuenta todas las dimensiones que forman parte de su experiencia, sin reducir su malestar a un síntoma, ni limitar el proceso a la parte racional. Incorporamos el trabajo con el cuerpo y el sistema nervioso como aspectos que tenemos en cuenta del proceso terapéutico.</p>
@@ -699,6 +695,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=5dd9fce7"></script>
+  <script src="js/main.js?v=1d87de69"></script>
 </body>
 </html>

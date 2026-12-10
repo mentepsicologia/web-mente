@@ -359,22 +359,31 @@ document.querySelectorAll('.sdetail__price[aria-controls]').forEach((btn) => {
 
 // Aviso de cookies: guarda la elección y actualiza el consentimiento de Google (Tag Manager)
 (() => {
-  const KEY = 'mente-cookies';
-  const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
+  // Cookie propia de consentimiento: 12 meses (ver Política de Cookies)
+  const KEY = 'mente_cookies';
+  const MAX_AGE = 60 * 60 * 24 * 365;
+  const read = () => {
+    const m = document.cookie.match(/(?:^|; )mente_cookies=([^;]*)/);
+    if (m) { try { return JSON.parse(decodeURIComponent(m[1])); } catch (e) { return null; } }
+    return null;
+  };
+  // Elección guardada con la versión anterior (localStorage): se pasa a la cookie
+  try {
+    const old = JSON.parse(localStorage.getItem('mente-cookies'));
+    localStorage.removeItem('mente-cookies');
+    if (old && !read()) document.cookie = KEY + '=' + encodeURIComponent(JSON.stringify({ a: !!old.a, v: 2, t: old.t || Date.now() })) + '; max-age=' + MAX_AGE + '; path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+  } catch (e) {}
   const apply = (c) => {
     if (typeof window.gtag === 'function') {
       window.gtag('consent', 'update', {
         analytics_storage: c.a ? 'granted' : 'denied',
-        ad_storage: c.m ? 'granted' : 'denied',
-        ad_user_data: c.m ? 'granted' : 'denied',
-        ad_personalization: c.m ? 'granted' : 'denied',
       });
     }
-    (window.dataLayer = window.dataLayer || []).push({ event: 'cookie_consent_update', cookies_analitica: c.a, cookies_publicidad: c.m });
+    (window.dataLayer = window.dataLayer || []).push({ event: 'cookie_consent_update', cookies_analitica: c.a });
   };
-  const save = (a, m) => {
-    const c = { a, m, v: 1, t: Date.now() };
-    try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
+  const save = (a) => {
+    const c = { a, v: 2, t: Date.now() };
+    document.cookie = KEY + '=' + encodeURIComponent(JSON.stringify(c)) + '; max-age=' + MAX_AGE + '; path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
     apply(c);
   };
 
@@ -387,7 +396,7 @@ document.querySelectorAll('.sdetail__price[aria-controls]').forEach((btn) => {
   };
   const open = (withPrefs) => {
     if (box) return;
-    const prev = read() || { a: false, m: false };
+    const prev = read() || { a: false };
     box = document.createElement('div');
     box.className = 'cookies';
     box.setAttribute('role', 'dialog');
@@ -398,7 +407,6 @@ document.querySelectorAll('.sdetail__price[aria-controls]').forEach((btn) => {
       <ul class="cookies__prefs" hidden>
         <li><input type="checkbox" id="ck-nec" checked disabled><label for="ck-nec"><strong>Necesarias</strong>Imprescindibles para que la web funcione. Siempre activas.</label></li>
         <li><input type="checkbox" id="ck-ana"${prev.a ? ' checked' : ''}><label for="ck-ana"><strong>Analítica</strong>Nos ayudan a saber qué páginas se visitan para mejorar la web.</label></li>
-        <li><input type="checkbox" id="ck-pub"${prev.m ? ' checked' : ''}><label for="ck-pub"><strong>Publicidad</strong>Permiten medir y personalizar nuestros anuncios.</label></li>
       </ul>
       <div class="cookies__actions">
         <button type="button" class="btn btn--outline" data-ck="reject">Rechazar</button>
@@ -420,9 +428,9 @@ document.querySelectorAll('.sdetail__price[aria-controls]').forEach((btn) => {
       if (!b) return;
       const act = b.dataset.ck;
       if (act === 'config') { showPrefs(); return; }
-      if (act === 'accept') save(true, true);
-      if (act === 'reject') save(false, false);
-      if (act === 'save') save(box.querySelector('#ck-ana').checked, box.querySelector('#ck-pub').checked);
+      if (act === 'accept') save(true);
+      if (act === 'reject') save(false);
+      if (act === 'save') save(box.querySelector('#ck-ana').checked);
       close();
     });
     requestAnimationFrame(() => requestAnimationFrame(() => box && box.classList.add('is-open')));
@@ -440,5 +448,41 @@ document.querySelectorAll('.sdetail__price[aria-controls]').forEach((btn) => {
       if (hero.classList.contains('is-drawn')) { mo.disconnect(); setTimeout(show, 700); }
     }).observe(hero, { attributes: true, attributeFilter: ['class'] });
     setTimeout(show, 6000);
+  }
+})();
+
+// Textos legales: índice lateral en ordenador, generado a partir de los apartados
+(() => {
+  const legal = document.querySelector('.legal');
+  if (!legal) return;
+  const hs = [...legal.querySelectorAll('h2')];
+  if (hs.length < 3) return;
+  const body = document.createElement('div');
+  body.className = 'legal__body';
+  while (legal.firstChild) body.appendChild(legal.firstChild);
+  const toc = document.createElement('nav');
+  toc.className = 'legal-toc';
+  toc.setAttribute('aria-label', 'Índice');
+  const ol = document.createElement('ol');
+  hs.forEach((h, i) => {
+    h.id = h.id || 'apartado-' + (i + 1);
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#' + h.id;
+    a.textContent = h.textContent;
+    li.appendChild(a); ol.appendChild(li);
+  });
+  toc.innerHTML = '<p>Índice</p>';
+  toc.appendChild(ol);
+  legal.append(toc, body);
+  legal.classList.add('has-toc');
+  const links = [...ol.querySelectorAll('a')];
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => {
+        if (e.isIntersecting) links.forEach((l) => l.classList.toggle('is-active', l.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-110px 0px -70% 0px' });
+    hs.forEach((h) => io.observe(h));
   }
 })();

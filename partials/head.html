@@ -38,13 +38,9 @@
     });
     gtag('set', 'ads_data_redaction', true);
     try {
-      var mc = JSON.parse(localStorage.getItem('mente-cookies'));
-      if (mc) gtag('consent', 'update', {
-        analytics_storage: mc.a ? 'granted' : 'denied',
-        ad_storage: mc.m ? 'granted' : 'denied',
-        ad_user_data: mc.m ? 'granted' : 'denied',
-        ad_personalization: mc.m ? 'granted' : 'denied'
-      });
+      var mc = document.cookie.match(/(?:^|; )mente_cookies=([^;]*)/);
+      mc = mc ? JSON.parse(decodeURIComponent(mc[1])) : JSON.parse(localStorage.getItem('mente-cookies'));
+      if (mc && mc.a) gtag('consent', 'update', { analytics_storage: 'granted' });
     } catch (e) {}
     (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T9XQLS7W');
   </script>

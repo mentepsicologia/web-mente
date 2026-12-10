@@ -25,7 +25,7 @@
   <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/fraunces-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=5dd9fce7">
+  <link rel="stylesheet" href="css/styles.css?v=1d87de69">
   <script>document.documentElement.classList.add("js");</script>
   <!-- Google Tag Manager con modo de consentimiento: nada se activa hasta que la persona acepta -->
   <script>
@@ -38,13 +38,9 @@
     });
     gtag('set', 'ads_data_redaction', true);
     try {
-      var mc = JSON.parse(localStorage.getItem('mente-cookies'));
-      if (mc) gtag('consent', 'update', {
-        analytics_storage: mc.a ? 'granted' : 'denied',
-        ad_storage: mc.m ? 'granted' : 'denied',
-        ad_user_data: mc.m ? 'granted' : 'denied',
-        ad_personalization: mc.m ? 'granted' : 'denied'
-      });
+      var mc = document.cookie.match(/(?:^|; )mente_cookies=([^;]*)/);
+      mc = mc ? JSON.parse(decodeURIComponent(mc[1])) : JSON.parse(localStorage.getItem('mente-cookies'));
+      if (mc && mc.a) gtag('consent', 'update', { analytics_storage: 'granted' });
     } catch (e) {}
     (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T9XQLS7W');
   </script>
@@ -116,7 +112,53 @@
 
     <section class="section section--crema" style="padding-top:0">
       <div class="container legal">
-        <p>[Texto legal pendiente. Debe redactarlo o revisarlo un profesional: datos del responsable, finalidad del tratamiento, derechos RGPD, etc.]</p>
+        <p>Esta Web usa una cookie técnica necesaria y, solo si usted lo acepta, cookies de análisis de Google Analytics. Esta política cumple el artículo 22.2 de la LSSI-CE y la Guía sobre el uso de las cookies de la Agencia Española de Protección de Datos.</p>
+
+        <h2>1. Qué son las cookies</h2>
+        <p>Las cookies son pequeños archivos que un sitio web guarda en su navegador cuando lo visita. Permiten que la Web funcione, recordar sus preferencias o saber cómo se usa.</p>
+
+        <h2>2. Quién usa las cookies</h2>
+        <ul>
+          <li>Cookies propias: las gestionan Marta Quetglas Celaya y María Elena Fernández Rueda, titulares de la Web.</li>
+          <li>Cookies de terceros: las gestiona Google, a través de Google Tag Manager (contenedor GTM-T9XQLS7W). Google Tag Manager no instala cookies por sí mismo, pero carga las herramientas que sí lo hacen.</li>
+        </ul>
+
+        <h2>3. Cookies que usamos</h2>
+        <div class="legal__table">
+          <table>
+            <thead>
+              <tr><th scope="col">Cookie</th><th scope="col">Titular</th><th scope="col">Tipo</th><th scope="col">Finalidad</th><th scope="col">Duración</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-th="Cookie">Cookie de consentimiento</td><td data-th="Titular">Propia</td><td data-th="Tipo">Técnica, necesaria</td><td data-th="Finalidad">Guardar si ha aceptado o rechazado las cookies</td><td data-th="Duración">12 meses</td></tr>
+              <tr><td data-th="Cookie">_ga</td><td data-th="Titular">Google (tercero)</td><td data-th="Tipo">Análisis</td><td data-th="Finalidad">Distinguir visitantes de forma anónima para medir el uso de la Web</td><td data-th="Duración">2 años</td></tr>
+              <tr><td data-th="Cookie">_ga_&lt;identificador&gt;</td><td data-th="Titular">Google (tercero)</td><td data-th="Tipo">Análisis</td><td data-th="Finalidad">Mantener el estado de la sesión de Google Analytics 4</td><td data-th="Duración">2 años</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Los enlaces a WhatsApp, Instagram y Trustpilot llevan a sitios externos. Esta Web no instala sus cookies, pero esos sitios sí pueden hacerlo cuando usted los visita. Consulte sus propias políticas.</p>
+
+        <h2>4. Consentimiento</h2>
+        <p>Las cookies técnicas no necesitan su consentimiento porque sin ellas la Web no funciona. Las cookies de análisis solo se activan si usted pulsa «Aceptar» en el aviso de cookies que aparece en su primera visita.</p>
+        <p>Puede aceptar todas, rechazarlas todas o elegir por categorías. Rechazarlas no le impide usar la Web. Puede cambiar su decisión en cualquier momento desde el enlace «<button type="button" class="legal__link" data-cookie-settings>Configurar cookies</button>», al pie de todas las páginas. Le volveremos a pedir el consentimiento pasados, como máximo, 24 meses.</p>
+
+        <h2>5. Transferencias internacionales</h2>
+        <p>Google puede tratar los datos de las cookies de análisis en Estados Unidos. Google está adherida al Marco de Privacidad de Datos UE-EE. UU., reconocido por la Comisión Europea como garantía adecuada. Más información en la <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener">política de privacidad de Google</a>.</p>
+
+        <h2>6. Cómo desactivar o borrar cookies desde el navegador</h2>
+        <p>Además del panel «Configurar cookies», puede bloquear o borrar las cookies desde su navegador:</p>
+        <ul>
+          <li><a href="https://support.google.com/chrome/answer/95647?hl=es" target="_blank" rel="noopener">Google Chrome</a></li>
+          <li><a href="https://support.mozilla.org/es/kb/Borrar%20cookies" target="_blank" rel="noopener">Mozilla Firefox</a></li>
+          <li><a href="https://support.apple.com/es-es/guide/safari/sfri11471/mac" target="_blank" rel="noopener">Safari</a></li>
+          <li><a href="https://support.microsoft.com/es-es/microsoft-edge/eliminar-las-cookies-en-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank" rel="noopener">Microsoft Edge</a></li>
+        </ul>
+        <p>Para no ser medido por Google Analytics en ningún sitio web, puede instalar el <a href="https://tools.google.com/dlpage/gaoptout?hl=es" target="_blank" rel="noopener">complemento de inhabilitación de Google Analytics</a>.</p>
+
+        <h2>7. Más información</h2>
+        <p>Para saber cómo tratamos sus datos y cómo ejercer sus derechos, consulte la <a href="privacidad.html">Política de Privacidad</a> o escriba a <a href="mailto:hola@mentepsicologiaonline.com">hola@mentepsicologiaonline.com</a>.</p>
+
+        <p class="legal__date">Última actualización: 10 de diciembre de 2026</p>
       </div>
     </section>
   </main>
@@ -152,6 +194,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=5dd9fce7"></script>
+  <script src="js/main.js?v=1d87de69"></script>
 </body>
 </html>

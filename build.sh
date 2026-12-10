@@ -96,6 +96,10 @@ build sexologa-online.html esp-sexologia.html servicios \
   "Sexóloga Online · Terapia Sexual y de Pareja | Mente" \
   "Terapia sexual online con psicóloga sexóloga: deseo, dolor, ansiedad, erección u orgasmo. Individual o en pareja, sin juicios. Primera llamada gratuita."
 
+# Blog (VISTA PREVIA: sin enlazar, sin sitemap, noindex)
+build blog.html           blog.html      none "Blog · Artículos sobre Psicología | Mente" "Artículos sobre trauma, apego, emociones y relaciones escritos por las psicólogas de Mente." noindex
+build blog-que-es-emdr.html blog-emdr.html none "¿Qué es EMDR y cómo puede ayudarte? | Mente Psicología" "Qué significa EMDR, por qué algunos recuerdos se quedan atascados y si funciona en terapia online. Por Marta Quetglas, psicóloga sanitaria." noindex
+
 # Páginas legales y de error: no interesan en Google
 build privacidad.html     legal-privacidad.html none "Política de Privacidad | Mente Psicología Online" "Política de privacidad de Mente Psicología Online." noindex
 build cookies.html        legal-cookies.html    none "Política de Cookies | Mente Psicología Online" "Política de cookies de Mente Psicología Online." noindex

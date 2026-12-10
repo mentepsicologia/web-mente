@@ -25,7 +25,7 @@
   <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/fraunces-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=5dd9fce7">
+  <link rel="stylesheet" href="css/styles.css?v=1d87de69">
   <script>document.documentElement.classList.add("js");</script>
   <!-- Google Tag Manager con modo de consentimiento: nada se activa hasta que la persona acepta -->
   <script>
@@ -38,13 +38,9 @@
     });
     gtag('set', 'ads_data_redaction', true);
     try {
-      var mc = JSON.parse(localStorage.getItem('mente-cookies'));
-      if (mc) gtag('consent', 'update', {
-        analytics_storage: mc.a ? 'granted' : 'denied',
-        ad_storage: mc.m ? 'granted' : 'denied',
-        ad_user_data: mc.m ? 'granted' : 'denied',
-        ad_personalization: mc.m ? 'granted' : 'denied'
-      });
+      var mc = document.cookie.match(/(?:^|; )mente_cookies=([^;]*)/);
+      mc = mc ? JSON.parse(decodeURIComponent(mc[1])) : JSON.parse(localStorage.getItem('mente-cookies'));
+      if (mc && mc.a) gtag('consent', 'update', { analytics_storage: 'granted' });
     } catch (e) {}
     (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T9XQLS7W');
   </script>
@@ -116,7 +112,59 @@
 
     <section class="section section--crema" style="padding-top:0">
       <div class="container legal">
-        <p>[Texto legal pendiente. Debe redactarlo o revisarlo un profesional: datos del responsable, finalidad del tratamiento, derechos RGPD, etc.]</p>
+        <h2>1. Datos identificativos</h2>
+        <p>En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa de que el sitio web mentepsicologiaonline.com (en adelante, «la Web») es titularidad de:</p>
+        <ul>
+          <li>Marta Quetglas Celaya, con NIF 41587121Q. Psicóloga General Sanitaria, colegiada nº M-42439.</li>
+          <li>María Elena Fernández Rueda, con NIF 11874997M. Psicóloga General Sanitaria, colegiada nº M-42826.</li>
+        </ul>
+        <p>Ambas ejercen bajo el nombre comercial «Mente · Psicología Online» (en adelante, «Mente»).</p>
+        <ul>
+          <li>Correo electrónico: <a href="mailto:hola@mentepsicologiaonline.com">hola@mentepsicologiaonline.com</a></li>
+          <li>Teléfonos: +34 614 44 03 68 y +34 613 45 63 31</li>
+        </ul>
+
+        <h2>2. Datos de la profesión regulada</h2>
+        <ul>
+          <li>Titulación: Grado o Licenciatura en Psicología y Máster en Psicología General Sanitaria, títulos oficiales expedidos en España.</li>
+          <li>Colegio profesional: Colegio Oficial de la Psicología de Madrid (<a href="https://www.copmadrid.org" target="_blank" rel="noopener">www.copmadrid.org</a>).</li>
+          <li>Normas profesionales aplicables: Ley 44/2003, de 21 de noviembre, de ordenación de las profesiones sanitarias; Ley 41/2002, de 14 de noviembre, básica reguladora de la autonomía del paciente; y Código Deontológico de la Psicología del Consejo General de la Psicología de España, disponible en <a href="https://www.cop.es" target="_blank" rel="noopener">www.cop.es</a>.</li>
+        </ul>
+
+        <h2>3. Objeto y aceptación</h2>
+        <p>Este aviso legal regula el acceso y el uso de la Web. Acceder a ella atribuye la condición de persona usuaria e implica aceptar estas condiciones. Si no está de acuerdo con ellas, le rogamos que no utilice la Web.</p>
+        <p>Mente puede modificar en cualquier momento el contenido, la configuración y estas condiciones. Los cambios se aplican desde su publicación en la Web.</p>
+
+        <h2>4. Servicios y advertencia sanitaria</h2>
+        <p>Mente presta servicios de psicoterapia individual para personas adultas, terapia de pareja y grupos de supervisión para profesionales de la psicología, en modalidad online por videollamada.</p>
+        <p>La información publicada en la Web es divulgativa y no sustituye una evaluación ni un tratamiento psicológico individualizado. La terapia online no es un servicio de urgencias. Si está en una situación de crisis o de riesgo para su vida, llame al <a href="tel:112">112</a>. Si tiene pensamientos de suicidio, puede llamar al <a href="tel:024">024</a>, la línea de atención a la conducta suicida, gratuita y disponible las 24 horas.</p>
+
+        <h2>5. Uso de la Web</h2>
+        <p>La persona usuaria se compromete a usar la Web de forma lícita, de buena fe y conforme a este aviso legal. En particular, se compromete a no:</p>
+        <ul>
+          <li>Facilitar datos falsos o de terceras personas sin su consentimiento en los formularios.</li>
+          <li>Dañar, inutilizar o sobrecargar la Web o impedir su uso normal.</li>
+          <li>Introducir virus, código malicioso o cualquier sistema que pueda causar daños.</li>
+          <li>Usar los contenidos con fines ilícitos o contrarios a los derechos de Mente o de terceros.</li>
+        </ul>
+
+        <h2>6. Propiedad intelectual e industrial</h2>
+        <p>Los textos, fotografías, logotipos, diseño y código de la Web son propiedad de las titulares o se usan con licencia. Están protegidos por la normativa de propiedad intelectual e industrial.</p>
+        <p>Queda prohibida su reproducción, distribución, comunicación pública o transformación sin autorización expresa y por escrito, salvo para uso personal y privado. Las fotografías de las profesionales no pueden reutilizarse en ningún caso sin su consentimiento.</p>
+
+        <h2>7. Enlaces a sitios de terceros</h2>
+        <p>La Web incluye enlaces a sitios externos, como Instagram, WhatsApp, Trustpilot o el Consejo General de la Psicología. Mente no controla esos sitios y no responde de sus contenidos ni de sus políticas de privacidad. Le recomendamos leer sus condiciones antes de usarlos.</p>
+
+        <h2>8. Responsabilidad</h2>
+        <p>Mente procura que la información de la Web sea correcta y esté actualizada, pero no garantiza la ausencia de errores ni la disponibilidad continua de la Web. No responde de los daños derivados de interrupciones técnicas, virus o un uso de la Web contrario a este aviso legal.</p>
+
+        <h2>9. Protección de datos y cookies</h2>
+        <p>El tratamiento de los datos personales se rige por la <a href="privacidad.html">Política de Privacidad</a>. El uso de cookies se rige por la <a href="cookies.html">Política de Cookies</a>.</p>
+
+        <h2>10. Legislación aplicable y jurisdicción</h2>
+        <p>Este aviso legal se rige por la legislación española. Para cualquier controversia, las partes se someten a los juzgados y tribunales que correspondan conforme a la ley. Si la persona usuaria es consumidora, serán competentes los de su domicilio.</p>
+
+        <p class="legal__date">Última actualización: 10 de diciembre de 2026</p>
       </div>
     </section>
   </main>
@@ -152,6 +200,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=5dd9fce7"></script>
+  <script src="js/main.js?v=1d87de69"></script>
 </body>
 </html>
