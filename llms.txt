@@ -36,5 +36,6 @@ Mente es un espacio de psicoterapia online cercano y libre de juicios. Creemos q
 - [Grupos de supervisión para psicólogas](https://mentepsicologiaonline.com/servicios.html#supervision): Supervisión de casos clínicos desde un enfoque integrador, con especial experiencia en terapia de pareja, sexología y psicología perinatal.
 - [Tarifas](https://mentepsicologiaonline.com/tarifas.html): Precios de sesiones y bonos.
 - [Preguntas frecuentes](https://mentepsicologiaonline.com/dudas.html): Cómo funciona la terapia online, eficacia, confidencialidad, EMDR, IFS, terapia somática, duración de las sesiones y la llamada gratuita.
+- [Blog](https://mentepsicologiaonline.com/blog.html): Artículos sobre trauma, apego, emociones y relaciones escritos por las psicólogas de Mente. Por ejemplo: [¿Qué es EMDR y cómo puede ayudarte?](https://mentepsicologiaonline.com/blog-que-es-emdr.html)
 - [Sobre nosotras](https://mentepsicologiaonline.com/sobre-nosotras.html): Quiénes somos, nuestro enfoque, valores y la formación de cada psicóloga.
 - [Contacto](https://mentepsicologiaonline.com/contacto.html): Pide tu primera llamada gratuita.
