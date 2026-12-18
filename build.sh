@@ -54,6 +54,10 @@ build terapia-trauma-online.html esp-trauma.html servicios \
   "Terapia de Trauma Online · Psicóloga Especialista | Mente" \
   "Terapia de trauma online con enfoque integrador y EMDR. Te acompañamos a procesar experiencias difíciles que siguen presentes hoy. Llamada gratuita."
 
+build terapia-emdr-online.html esp-emdr.html servicios \
+  "Psicólogas EMDR Online · Terapia por Videollamada | Mente" \
+  "Terapia EMDR online con psicólogas sanitarias formadas en EMDR, trauma y apego. Sesiones por videollamada, a tu ritmo. Primera llamada gratuita."
+
 build terapia-apego-online.html esp-apego.html servicios \
   "Terapia de Apego y Vínculos Online | Mente Psicología" \
   "Terapia online para comprender tu estilo de apego y construir vínculos más seguros. Enfoque integrador en trauma y apego. Primera llamada gratuita."
