@@ -2210,3 +2210,9 @@ button.sdetail__price { font: inherit; color: inherit; background: transparent; 
 .page-hero__member { display: inline-flex; align-items: center; gap: .55rem; font-size: .78rem; letter-spacing: .04em; margin: -.4rem 0 1.1rem; }
 .page-hero__member::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 50%; background: #A39A62; }
 .page-hero .page-hero__member { margin: 1.2rem auto 0; font-size: .8rem; }
+
+/* Página EMDR: pasos de una sesión online (3 columnas e introducción bajo el título) */
+.trail__intro { max-width: 60ch; margin: 1.2rem 0 0; }
+.trail__steps--3 { grid-template-columns: repeat(3, 1fr); gap: 3rem; }
+@media (max-width: 860px) { .trail__steps--3 { grid-template-columns: 1fr; gap: 2.2rem; } }
+
