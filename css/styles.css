@@ -2224,3 +2224,23 @@ button.sdetail__price { font: inherit; color: inherit; background: transparent; 
 .team__lang { margin: 0 0 1rem; font-size: .8rem; font-style: italic; opacity: .75; }
 .profile__head .team__lang { margin-bottom: 0; }
 .team-home .team__lang { font-size: .75rem; }
+
+/* Botón flotante de WhatsApp (reparte al azar entre los dos números) */
+.wa-float {
+  position: fixed; right: clamp(1rem, 2.5vw, 1.75rem); bottom: clamp(1rem, 2.5vw, 1.75rem); z-index: 150;
+  display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 50%;
+  background: var(--verde); color: var(--crema);
+  box-shadow: 0 10px 24px -10px rgba(40, 50, 50, .55);
+  transition: background-color .3s ease;
+}
+.wa-float svg { width: 1.6rem; height: 1.6rem; fill: currentColor; }
+.wa-float:hover { background: #2C4242; }
+.wa-float:focus-visible { outline: 2px solid #A39A62; outline-offset: 3px; }
+@media (max-width: 760px) { .wa-float { width: 3.1rem; height: 3.1rem; } .wa-float svg { width: 1.45rem; height: 1.45rem; } }
+.profile__wa {
+  display: inline-flex; align-items: center; gap: .45rem; margin-top: .7rem;
+  font-size: .75rem; letter-spacing: .07em; text-transform: uppercase; text-decoration: none; color: var(--verde);
+  transition: color .35s;
+}
+.profile__wa svg { width: 1rem; height: 1rem; fill: currentColor; flex: none; }
+.profile__wa:hover { color: #7A7140; }

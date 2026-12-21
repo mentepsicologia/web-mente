@@ -486,3 +486,25 @@ document.querySelectorAll('.sdetail__price[aria-controls]').forEach((btn) => {
     hs.forEach((h) => io.observe(h));
   }
 })();
+
+// Botón flotante de WhatsApp: en cada clic elige al azar uno de los dos números
+(() => {
+  const wa = document.querySelector('.wa-float[data-wa]');
+  if (!wa) return;
+  const nums = wa.dataset.wa.split(' ');
+  const text = new URL(wa.href).search;
+  const pick = () => { wa.href = 'https://wa.me/' + nums[Math.floor(Math.random() * nums.length)] + text; };
+  pick();
+  wa.addEventListener('pointerdown', pick);
+  wa.addEventListener('keydown', (e) => { if (e.key === 'Enter') pick(); });
+  wa.addEventListener('click', () => {
+    (window.dataLayer = window.dataLayer || []).push({ event: 'whatsapp_click', whatsapp_origen: 'boton_flotante' });
+  });
+})();
+
+// Enlaces de WhatsApp de cada perfil: clic medible en Tag Manager
+document.querySelectorAll('[data-wa-origen]').forEach((a) => {
+  a.addEventListener('click', () => {
+    (window.dataLayer = window.dataLayer || []).push({ event: 'whatsapp_click', whatsapp_origen: a.dataset.waOrigen });
+  });
+});
