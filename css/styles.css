@@ -1701,6 +1701,8 @@ button.sdetail__price { font: inherit; color: inherit; background: transparent; 
   .nav__long { display: none; }
   .nav a { font-size: clamp(.76rem, 3.6vw, .95rem); }
   .nav li + li::before { margin: 0 clamp(.4rem, 2.2vw, 1rem); }
+  .nav__toggle { display: inline-block; text-align: center; line-height: 1.15; }
+  .nav__tar { display: block; }
 }
 .rate__list dd { white-space: nowrap; }
 @media (max-width: 359px) {
@@ -1713,7 +1715,7 @@ button.sdetail__price { font: inherit; color: inherit; background: transparent; 
   .header-cta { white-space: nowrap; }
 }
 @media (min-width: 761px) and (max-width: 860px) {
-  .nav__long { display: none; }
+  .nav__long, .nav__tar { display: none; }
 }
 
 /* Móvil: al bajar se oculta solo la fila del menú (logo y botón siempre visibles) */
