@@ -25,7 +25,7 @@
   <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/fraunces-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=c0debc8a">
+  <link rel="stylesheet" href="css/styles.css?v=0a8c04f4">
   <script>document.documentElement.classList.add("js");</script>
   <!-- Google Tag Manager con modo de consentimiento: nada se activa hasta que la persona acepta -->
   <script>
@@ -41,6 +41,7 @@
       var mc = document.cookie.match(/(?:^|; )mente_cookies=([^;]*)/);
       mc = mc ? JSON.parse(decodeURIComponent(mc[1])) : JSON.parse(localStorage.getItem('mente-cookies'));
       if (mc && mc.a) gtag('consent', 'update', { analytics_storage: 'granted' });
+      if (mc && mc.m) gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted' });
     } catch (e) {}
     (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T9XQLS7W');
   </script>
@@ -114,7 +115,7 @@
 
     <section class="section section--crema" style="padding-top:0">
       <div class="container legal">
-        <p>Esta Web usa una cookie técnica necesaria y, solo si usted lo acepta, cookies de análisis de Google Analytics. Esta política cumple el artículo 22.2 de la LSSI-CE y la Guía sobre el uso de las cookies de la Agencia Española de Protección de Datos.</p>
+        <p>Esta Web usa una cookie técnica necesaria y, solo si usted lo acepta, cookies de análisis de Google Analytics y cookies de marketing de Google Ads. Esta política cumple el artículo 22.2 de la LSSI-CE y la Guía sobre el uso de las cookies de la Agencia Española de Protección de Datos.</p>
 
         <h2>1. Qué son las cookies</h2>
         <p>Las cookies son pequeños archivos que un sitio web guarda en su navegador cuando lo visita. Permiten que la Web funcione, recordar sus preferencias o saber cómo se usa.</p>
@@ -135,17 +136,20 @@
               <tr><td data-th="Cookie">Cookie de consentimiento</td><td data-th="Titular">Propia</td><td data-th="Tipo">Técnica, necesaria</td><td data-th="Finalidad">Guardar si ha aceptado o rechazado las cookies</td><td data-th="Duración">12 meses</td></tr>
               <tr><td data-th="Cookie">_ga</td><td data-th="Titular">Google (tercero)</td><td data-th="Tipo">Análisis</td><td data-th="Finalidad">Distinguir visitantes de forma anónima para medir el uso de la Web</td><td data-th="Duración">2 años</td></tr>
               <tr><td data-th="Cookie">_ga_&lt;identificador&gt;</td><td data-th="Titular">Google (tercero)</td><td data-th="Tipo">Análisis</td><td data-th="Finalidad">Mantener el estado de la sesión de Google Analytics 4</td><td data-th="Duración">2 años</td></tr>
+              <tr><td data-th="Cookie">_gcl_au</td><td data-th="Titular">Google (tercero)</td><td data-th="Tipo">Marketing</td><td data-th="Finalidad">Medir las conversiones de los anuncios</td><td data-th="Duración">90 días</td></tr>
+              <tr><td data-th="Cookie">_gcl_aw</td><td data-th="Titular">Google (tercero)</td><td data-th="Tipo">Marketing</td><td data-th="Finalidad">Medir las conversiones de los anuncios</td><td data-th="Duración">90 días</td></tr>
             </tbody>
           </table>
         </div>
+        <p>Las cookies de marketing sirven para medir los resultados de nuestros anuncios en Google Ads, por ejemplo, saber si una persona que llegó desde un anuncio nos escribió después. No las usamos para mostrarle publicidad personalizada.</p>
         <p>Los enlaces a WhatsApp, Instagram y Trustpilot llevan a sitios externos. Esta Web no instala sus cookies, pero esos sitios sí pueden hacerlo cuando usted los visita. Consulte sus propias políticas.</p>
 
         <h2>4. Consentimiento</h2>
-        <p>Las cookies técnicas no necesitan su consentimiento porque sin ellas la Web no funciona. Las cookies de análisis solo se activan si usted pulsa «Aceptar» en el aviso de cookies que aparece en su primera visita.</p>
+        <p>Las cookies técnicas no necesitan su consentimiento porque sin ellas la Web no funciona. Las cookies de análisis y las de marketing solo se activan si usted pulsa «Aceptar» en el aviso de cookies que aparece en su primera visita, o si las marca en «Configurar».</p>
         <p>Puede aceptar todas, rechazarlas todas o elegir por categorías. Rechazarlas no le impide usar la Web. Puede cambiar su decisión en cualquier momento desde el enlace «<button type="button" class="legal__link" data-cookie-settings>Configurar cookies</button>», al pie de todas las páginas. Le volveremos a pedir el consentimiento pasados, como máximo, 24 meses.</p>
 
         <h2>5. Transferencias internacionales</h2>
-        <p>Google puede tratar los datos de las cookies de análisis en Estados Unidos. Google está adherida al Marco de Privacidad de Datos UE-EE. UU., reconocido por la Comisión Europea como garantía adecuada. Más información en la <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener">política de privacidad de Google</a>.</p>
+        <p>Google puede tratar los datos de las cookies de análisis y de marketing en Estados Unidos. Google está adherida al Marco de Privacidad de Datos UE-EE. UU., reconocido por la Comisión Europea como garantía adecuada. Más información en la <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener">política de privacidad de Google</a>.</p>
 
         <h2>6. Cómo desactivar o borrar cookies desde el navegador</h2>
         <p>Además del panel «Configurar cookies», puede bloquear o borrar las cookies desde su navegador:</p>
@@ -160,7 +164,7 @@
         <h2>7. Más información</h2>
         <p>Para saber cómo tratamos sus datos y cómo ejercer sus derechos, consulte la <a href="privacidad.html">Política de Privacidad</a> o escriba a <a href="mailto:hola@mentepsicologiaonline.com">hola@mentepsicologiaonline.com</a>.</p>
 
-        <p class="legal__date">Última actualización: 10 de diciembre de 2026</p>
+        <p class="legal__date">Última actualización: 28 de diciembre de 2026</p>
       </div>
     </section>
   </main>
@@ -201,6 +205,6 @@
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
   </a>
 
-  <script src="js/main.js?v=c0debc8a"></script>
+  <script src="js/main.js?v=0a8c04f4"></script>
 </body>
 </html>

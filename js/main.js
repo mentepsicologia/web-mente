@@ -373,16 +373,21 @@ document.querySelectorAll('.sdetail__price[aria-controls]').forEach((btn) => {
     localStorage.removeItem('mente-cookies');
     if (old && !read()) document.cookie = KEY + '=' + encodeURIComponent(JSON.stringify({ a: !!old.a, v: 2, t: old.t || Date.now() })) + '; max-age=' + MAX_AGE + '; path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
   } catch (e) {}
+  // Versión 3: añade la categoría Marketing (medir los anuncios de Google Ads)
+  const VERSION = 3;
   const apply = (c) => {
     if (typeof window.gtag === 'function') {
       window.gtag('consent', 'update', {
         analytics_storage: c.a ? 'granted' : 'denied',
+        ad_storage: c.m ? 'granted' : 'denied',
+        ad_user_data: c.m ? 'granted' : 'denied',
+        ad_personalization: 'denied',
       });
     }
-    (window.dataLayer = window.dataLayer || []).push({ event: 'cookie_consent_update', cookies_analitica: c.a });
+    (window.dataLayer = window.dataLayer || []).push({ event: 'cookie_consent_update', cookies_analitica: c.a, cookies_marketing: c.m });
   };
-  const save = (a) => {
-    const c = { a, v: 2, t: Date.now() };
+  const save = (a, m) => {
+    const c = { a, m, v: VERSION, t: Date.now() };
     document.cookie = KEY + '=' + encodeURIComponent(JSON.stringify(c)) + '; max-age=' + MAX_AGE + '; path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
     apply(c);
   };
@@ -396,17 +401,18 @@ document.querySelectorAll('.sdetail__price[aria-controls]').forEach((btn) => {
   };
   const open = (withPrefs) => {
     if (box) return;
-    const prev = read() || { a: false };
+    const prev = read() || { a: false, m: false };
     box = document.createElement('div');
     box.className = 'cookies';
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-labelledby', 'cookies-title');
     box.innerHTML = `
       <p class="cookies__title serif" id="cookies-title">Tu privacidad <em>importa</em></p>
-      <p>Usamos cookies propias y de terceros para analizar cómo se usa la web y mejorarla. Solo las activamos si nos das permiso. <a href="cookies.html">Más información</a></p>
+      <p>Usamos cookies propias y de terceros para analizar cómo se usa la web y mejorarla, y para medir el rendimiento de nuestros anuncios. Solo las activamos si nos das permiso. <a href="cookies.html">Más información</a></p>
       <ul class="cookies__prefs" hidden>
         <li><input type="checkbox" id="ck-nec" checked disabled><label for="ck-nec"><strong>Necesarias</strong>Imprescindibles para que la web funcione. Siempre activas.</label></li>
         <li><input type="checkbox" id="ck-ana"${prev.a ? ' checked' : ''}><label for="ck-ana"><strong>Analítica</strong>Nos ayudan a saber qué páginas se visitan para mejorar la web.</label></li>
+        <li><input type="checkbox" id="ck-mkt"${prev.m ? ' checked' : ''}><label for="ck-mkt"><strong>Marketing</strong>Nos ayudan a medir el rendimiento de nuestras campañas de marketing.</label></li>
       </ul>
       <div class="cookies__actions">
         <button type="button" class="btn btn--outline" data-ck="reject">Rechazar</button>
@@ -428,16 +434,19 @@ document.querySelectorAll('.sdetail__price[aria-controls]').forEach((btn) => {
       if (!b) return;
       const act = b.dataset.ck;
       if (act === 'config') { showPrefs(); return; }
-      if (act === 'accept') save(true);
-      if (act === 'reject') save(false);
-      if (act === 'save') save(box.querySelector('#ck-ana').checked);
+      if (act === 'accept') save(true, true);
+      if (act === 'reject') save(false, false);
+      if (act === 'save') save(box.querySelector('#ck-ana').checked, box.querySelector('#ck-mkt').checked);
       close();
     });
     requestAnimationFrame(() => requestAnimationFrame(() => box && box.classList.add('is-open')));
   };
 
   document.querySelectorAll('[data-cookie-settings]').forEach((b) => b.addEventListener('click', () => open(true)));
-  if (!read()) {
+  // Sin elección o elección anterior a Marketing (versión < 3): se vuelve a preguntar.
+  // Mientras tanto se respeta la analítica guardada y Marketing queda denegado.
+  const cur = read();
+  if (!cur || !(cur.v >= VERSION)) {
     // En la portada espera a que termine la animación de entrada; en el resto, un momento
     const hero = document.querySelector('.hero');
     if (!hero) { setTimeout(() => open(false), 800); return; }
