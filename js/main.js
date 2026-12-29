@@ -411,7 +411,7 @@ document.querySelectorAll('.sdetail__price[aria-controls]').forEach((btn) => {
       <p>Usamos cookies propias y de terceros para analizar cómo se usa la web y mejorarla, y para medir el rendimiento de nuestros anuncios. Solo las activamos si nos das permiso. <a href="cookies.html">Más información</a></p>
       <ul class="cookies__prefs" hidden>
         <li><input type="checkbox" id="ck-nec" checked disabled><label for="ck-nec"><strong>Necesarias</strong>Imprescindibles para que la web funcione. Siempre activas.</label></li>
-        <li><input type="checkbox" id="ck-ana"${prev.a ? ' checked' : ''}><label for="ck-ana"><strong>Analítica</strong>Nos ayudan a saber qué páginas se visitan para mejorar la web.</label></li>
+        <li><input type="checkbox" id="ck-ana"${prev.a ? ' checked' : ''}><label for="ck-ana"><strong>Analítica</strong>Nos ayudan a saber qué páginas se visitan y cómo se navega por ellas, para mejorar la web. Incluyen Google Analytics y Microsoft Clarity, que crea mapas de calor y grabaciones de la navegación.</label></li>
         <li><input type="checkbox" id="ck-mkt"${prev.m ? ' checked' : ''}><label for="ck-mkt"><strong>Marketing</strong>Nos ayudan a medir el rendimiento de nuestras campañas de marketing.</label></li>
       </ul>
       <div class="cookies__actions">
